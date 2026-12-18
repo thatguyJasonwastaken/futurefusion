@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Futurefusion — Body Part Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Futurefusion home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>futurefusion</span>
+      </a>
+      <span class="topbar-tag"><span class="status-dot"></span> INTERACTIVE DEMO</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">A FIRST LOOK AT WHAT'S POSSIBLE</p>
+        <h1>Meet your <span>body-part</span><br class="desktop-break"> classifier.</h1>
+        <p class="intro-copy">Take or upload a photo and explore a simple classification experience.</p>
+      </section>
+
+      <section class="workspace" aria-label="Image classification demo">
+        <div class="capture-card">
+          <div class="card-heading">
+            <div>
+              <span class="step-label">STEP 01</span>
+              <h2>Add an image</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="preview" id="preview">
+            <div class="empty-state" id="empty-state">
+              <div class="scan-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="7" y="12" width="34" height="27" rx="5" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="24" cy="25.5" r="7" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M17 12l2-4h10l2 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M36 17h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <strong>Your image will appear here</strong>
+              <span>Use your camera or choose a photo</span>
+            </div>
+            <video id="camera" autoplay playsinline hidden></video>
+            <img id="photo" alt="Selected body part preview" hidden>
+            <span class="preview-badge" id="preview-badge" hidden><span></span> IMAGE READY</span>
+          </div>
+
+          <div class="capture-actions">
+            <button class="button button-secondary" id="camera-button" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.2-2h5.6l1.2 2h3v9H3v-9Z"/><circle cx="10" cy="11" r="3"/></svg>
+              <span>Take a photo</span>
+            </button>
+            <button class="button button-secondary" id="upload-button" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5v3h12v-3"/></svg>
+              <span>Upload image</span>
+            </button>
+            <input id="file-input" type="file" accept="image/*" hidden>
+            <canvas id="canvas" hidden></canvas>
+          </div>
+
+          <button class="button button-primary" id="classify-button" type="button" disabled>
+            <span>Run demo classification</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+          </button>
+          <p class="privacy-note"><span aria-hidden="true">⌑</span> Your photo is processed locally and never saved.</p>
+        </div>
+
+        <aside class="result-card" aria-live="polite">
+          <div class="card-heading">
+            <div>
+              <span class="step-label">STEP 02</span>
+              <h2>Classification</h2>
+            </div>
+            <span class="result-icon" aria-hidden="true">✳</span>
+          </div>
+          <div class="result-content" id="result-content">
+            <div class="result-placeholder">
+              <div class="orbit" aria-hidden="true"><span></span><i></i></div>
+              <strong>Ready when you are</strong>
+              <p>Add a photo, then run the demo to see a sample result.</p>
+            </div>
+          </div>
+          <div class="result-footer">
+            <span class="footer-dot"></span>
+            <span>PROTOTYPE · NOT FOR MEDICAL USE</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="disclaimer">
+        <span class="disclaimer-icon" aria-hidden="true">i</span>
+        <p><strong>Just a demo, not a real AI model.</strong> Results are generated as an example to show how the experience could work. They do not analyze your image and should never be used for medical decisions.</p>
+      </section>
+    </main>
+
+    <footer><span>FUTUREFUSION</span><span>BUILT FOR EXPLORATION</span></footer>
+  </body>
+</html>
